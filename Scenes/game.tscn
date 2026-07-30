@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://bj7r2vd3ycppi"]
 
 [ext_resource type="PackedScene" uid="uid://i6n1ds00abmr" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://dlyfq06jnbskr" path="res://Scripts/game_manager.gd" id="1_v158k"]
 [ext_resource type="Texture2D" uid="uid://c0e1xbxr2nitl" path="res://Assets/sprites/world_tileset.png" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://lcdgm8oq2bqr" path="res://Scenes/platform.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://d3ghg33i06p1a" path="res://Scenes/coin.tscn" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b3mmauactcp3f" path="res://Scenes/killing_zone.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bse0eph8aeyxt" path="res://Scenes/slime.tscn" id="6_i6g32"]
+[ext_resource type="FontFile" uid="uid://qeqlbxtewb0t" path="res://Assets/fonts/PixelOperator8.ttf" id="8_h4fw4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
 texture = ExtResource("2_qxrlw")
@@ -429,6 +431,22 @@ _data = {
 
 [node name="Game" type="Node2D" unique_id=1747147758]
 
+[node name="GameManager" type="Node" parent="." unique_id=1380857230]
+unique_name_in_owner = true
+script = ExtResource("1_v158k")
+
+[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=814037635]
+offset_left = 518.0
+offset_top = -111.0
+offset_right = 649.0
+offset_bottom = -85.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("8_h4fw4")
+theme_override_font_sizes/font_size = 8
+text = "You collected X coins"
+
 [node name="Player" parent="." unique_id=1632474784 instance=ExtResource("1_ebmjs")]
 position = Vector2(0, -5)
 
@@ -470,6 +488,27 @@ position = Vector2(296, 5)
 [node name="Coin2" parent="Coins" unique_id=1414693913 instance=ExtResource("4_3dryh")]
 position = Vector2(88, 8)
 
+[node name="Coin3" parent="Coins" unique_id=599422592 instance=ExtResource("4_3dryh")]
+position = Vector2(152, -120)
+
+[node name="Coin4" parent="Coins" unique_id=579411621 instance=ExtResource("4_3dryh")]
+position = Vector2(264, -104)
+
+[node name="Coin5" parent="Coins" unique_id=2119798381 instance=ExtResource("4_3dryh")]
+position = Vector2(455, -52)
+
+[node name="Coin6" parent="Coins" unique_id=713108923 instance=ExtResource("4_3dryh")]
+position = Vector2(8, 134)
+
+[node name="Coin7" parent="Coins" unique_id=763728896 instance=ExtResource("4_3dryh")]
+position = Vector2(137, 135)
+
+[node name="Coin8" parent="Coins" unique_id=602205799 instance=ExtResource("4_3dryh")]
+position = Vector2(264, 153)
+
+[node name="Coin9" parent="Coins" unique_id=1803714862 instance=ExtResource("4_3dryh")]
+position = Vector2(440, 120)
+
 [node name="Platform3" type="Node" parent="." unique_id=1842526919]
 
 [node name="Platform" parent="Platform3" unique_id=1001569291 instance=ExtResource("3_wrm1d")]
@@ -503,3 +542,14 @@ position = Vector2(88, 38)
 
 [node name="Slime2" parent="Enemies" unique_id=1630667221 instance=ExtResource("6_i6g32")]
 position = Vector2(584, 116)
+
+[node name="Labels" type="Node" parent="." unique_id=1463427522]
+
+[node name="Label" type="Label" parent="Labels" unique_id=1005636143]
+offset_left = -122.0
+offset_top = -48.0
+offset_right = -12.0
+offset_bottom = -22.0
+theme_override_fonts/font = ExtResource("8_h4fw4")
+theme_override_font_sizes/font_size = 8
+text = "Space to jump"
